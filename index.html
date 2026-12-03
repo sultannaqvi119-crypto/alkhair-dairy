@@ -1,1 +1,625 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="IMG_3257-1980x1320.jpg">
+  <link rel="apple-touch-icon" href="IMG_3257-1980x1320.jpg">
+  <title>الخير ڈیری ملک</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 12px; color: #f8fafc; min-height: 100vh; background: linear-gradient(160deg, #052e16, #064e3b 55%, #0f172a); }
+    .top-bar { display: flex; align-items: stretch; gap: 8px; margin-bottom: 10px; }
+    .hdr { flex: 1; background: rgba(16,42,28,0.95); border: 1px solid #facc15; border-radius: 14px; text-align: center; padding: 11px 10px; }
+    .hdr h1 { margin: 0; font-size: 20px; color: #fde047; }
+    .hdr p { margin: 4px 0 0; font-size: 11.5px; color: #bbf7d0; }
+    .side-prof { width: 96px; background: linear-gradient(165deg, rgba(124,58,237,0.35), rgba(16,42,28,0.96)); border: 1px solid #facc15; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px 6px; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; text-align: center; }
+    .side-prof img.av { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1.5px solid #fde047; display: block; }
+    .st { margin-top: 7px; padding: 5px 8px; border-radius: 8px; font-size: 11.5px; background: rgba(16,185,129,0.2); border: 1px solid #34d399; color: #a7f3d0; }
+    .row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .top-tab { flex: 1; background: #d97706; color: #fff; font-size: 15px; font-weight: bold; padding: 11px 8px; border: 1px solid #fde047; border-radius: 12px; cursor: pointer; }
+    .top-tab.mo { background: #0f766e; }
+    .m-btn { flex: 1; padding: 11px 6px; font-size: 14px; font-weight: bold; border-radius: 12px; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 2px; }
+    .gc { background: #15803d; } .bs { background: #0284c7; }
+    .ring { outline: 3px solid #fde047; }
+    .pnl { background: rgba(12,28,22,0.95); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .pnl h2 { margin: 0 0 10px; font-size: 17px; color: #fde047; border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 6px; }
+    .hide { display: none !important; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 9px 6px; border-radius: 10px; text-align: center; }
+    .box span { display: block; font-size: 11.5px; color: #cbd5e1; }
+    .box strong { display: block; font-size: 17px; margin-top: 3px; }
+    .wide { grid-column: span 2; background: rgba(16,185,129,0.25); border-color: #34d399; }
+    .wide strong { color: #6ee7b7; font-size: 21px; }
+    .save-box { background: rgba(250,204,21,0.16); border-color: #facc15; }
+    .save-box strong { color: #fde047; font-size: 19px; }
+    .burn-box { background: rgba(239,68,68,0.18); border-color: #f87171; }
+    .burn-box strong { color: #fca5a5; font-size: 19px; }
+    label { display: block; font-size: 12.5px; font-weight: bold; margin-top: 8px; color: #e2e8f0; }
+    input, select { width: 100%; padding: 9px; margin-top: 3px; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; font-size: 14px; background: rgba(255,255,255,0.12); color: #fff; }
+    select option { background: #0f291e; color: #fff; }
+    .btn { width: 100%; padding: 10px; margin-top: 8px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; color: #fff; cursor: pointer; }
+    .g { background: #16a34a; } .b { background: #0284c7; } .o { background: #ea580c; } .a { background: #d97706; } .r { background: #dc2626; }
+    .d { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .chip { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 8px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; flex: 1 1 46%; text-align: center; }
+    .chip.on-c { background: #15803d; border-color: #fde047; }
+    .chip.on-s { background: #0284c7; border-color: #fde047; }
+    .card { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15); padding: 9px; border-radius: 10px; font-size: 12.5px; line-height: 1.75; }
+    .m-bar { background: rgba(15,118,110,0.28); border: 1px solid #2dd4bf; padding: 8px; border-radius: 10px; margin-top: 8px; }
+    .hist { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); padding: 8px; border-radius: 8px; margin-top: 8px; max-height: 140px; overflow-y: auto; font-size: 12px; line-height: 1.65; }
+    .del { background: rgba(220,38,38,0.25); color: #fca5a5; border: 1px solid #f87171; padding: 4px 8px; border-radius: 6px; font-size: 11.5px; float: left; cursor: pointer; }
+    .prof-page { position: relative; overflow: hidden; border: 1px solid #facc15; background: linear-gradient(155deg, rgba(6,46,22,0.84), rgba(15,23,42,0.88)), url("IMG_3257-1980x1320.jpg"); background-size: cover; background-position: center; }
+    .prof-hero { background: rgba(0,0,0,0.52); border: 1px solid rgba(250,204,21,0.45); border-radius: 12px; padding: 12px; margin-bottom: 10px; text-align: center; }
+    .prof-hero h3 { margin: 0; color: #fde047; font-size: 19px; }
+    .prof-hero p { margin: 4px 0 0; color: #d1fae5; font-size: 12px; }
+    .mdl { position: fixed; inset: 0; background: #cbd5e1; color: #0f172a; z-index: 999; overflow-y: auto; padding: 10px; }
+    .paper { max-width: 740px; margin: 0 auto; background: #ffffff; border: 1px solid #94a3b8; padding: 14px; position: relative; overflow: hidden; }
+    .wm { position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg); font-size: 46px; font-weight: bold; color: rgba(15, 118, 110, 0.08); white-space: nowrap; pointer-events: none; z-index: 0; }
+    .no-pr { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; position: relative; z-index: 2; }
+    .p-hdr { background: #0b5345; color: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .p-hdr h3 { margin: 0; font-size: 18px; color: #fde047; }
+    .p-hdr p { margin: 3px 0 0; font-size: 10.5px; color: #d1fae5; }
+    .p-hdr-l { text-align: left; font-size: 10.5px; line-height: 1.65; color: #fef9c3; }
+    .p-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 9px 6px; border-bottom: 1px solid #cbd5e1; font-size: 11.5px; color: #1e293b; position: relative; z-index: 1; }
+    .p-sec { margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #0b5345; border-right: 3px solid #0f766e; padding-right: 6px; margin-bottom: 5px; position: relative; z-index: 1; }
+    .p-tbl { width: 100%; border-collapse: collapse; font-size: 11px; position: relative; z-index: 1; }
+    .p-tbl th { background: #0f766e; color: #fff; padding: 5px 4px; border: 1px solid #cbd5e1; text-align: center; }
+    .p-tbl td { padding: 5px 4px; border: 1px solid #cbd5e1; text-align: center; color: #1e293b; background: rgba(255,255,255,0.75); }
+    .s-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 5px; position: relative; z-index: 1; }
+    .s-tbl td { border: 1px solid #cbd5e1; padding: 5px 8px; color: #1e293b; }
+    .s-tbl td.lbl { width: 68%; text-align: right; background: #f8fafc; font-weight: 600; }
+    .s-tbl td.val { width: 32%; text-align: left; font-weight: bold; background: #fff; }
+    .s-tbl tr.due-r td { background: #fef3c7 !important; color: #92400e !important; font-weight: bold; font-size: 12.5px; }
+    .p-foot { margin-top: 10px; border: 1px solid #86efac; border-right: 4px solid #16a34a; background: #f0fdf4; padding: 7px 9px; text-align: center; font-size: 11px; color: #14532d; line-height: 1.55; position: relative; z-index: 1; }
+    @media print { body { background: #fff; } .no-pr { display: none !important; } .mdl { position: static; padding: 0; background: #fff; } .paper { border: none; max-width: 100%; padding: 0; } }
+  </style>
+</head>
+  <body>
+  <div class="top-bar">
+    <div class="hdr">
+      <h1 id="hdrTitle">الخير ڈیری ملک</h1>
+      <p id="hdrMeta">سید عمر نقوی | 03027819909 | کبیروالا، پاکستان</p>
+      <div id="stMsg" class="st">حصہ 1 و 2 تیار — حصے 3 تا 6 جوڑیں</div>
+    </div>
+    <button type="button" id="bProf" class="side-prof" onclick="goSec('profPnl', this)">
+      <img class="av" src="IMG_3257-1980x1320.jpg" alt="پروفائل">
+      <span>پروفائل</span>
+    </button>
+  </div>
+  <div class="row">
+    <button type="button" id="bTot" class="top-tab ring" onclick="goSec('totPnl', this)">📊 کل حساب</button>
+    <button type="button" id="bMon" class="top-tab mo" onclick="goSec('monPnl', this)">📅 1 مہینے کا حساب</button>
+  </div>
+  <div class="row">
+    <button type="button" id="bCust" class="m-btn gc" onclick="goSec('custPnl', this)">👥 گاہکوں کا کھاتہ</button>
+    <button type="button" id="bSup" class="m-btn bs" onclick="goSec('supPnl', this)">🥛 سپلائرز کھاتہ</button>
+  </div>
+
+  <div id="totPnl" class="pnl">
+    <h2>📊 آج اور کل کا حساب</h2>
+    <div class="grid">
+      <div class="box wide"><span>آج کی کمائی</span><strong id="tProf">0 روپے</strong></div>
+      <div class="box"><span>آج وصولی</span><strong id="tIn" style="color:#4ade80;">0 روپے</strong></div>
+      <div class="box"><span>کل وصولی</span><strong id="allIn" style="color:#38bdf8;">0 روپے</strong></div>
+      <div class="box"><span>کل اخراجات</span><strong id="allExp" style="color:#fb923c;">0 روپے</strong></div>
+      <div class="box"><span>گاہک بقایا</span><strong id="cDueAll" style="color:#f87171;">0 روپے</strong></div>
+      <div class="box"><span>سپلائر بقایا</span><strong id="sDueAll" style="color:#fbbf24;">0 روپے</strong></div>
+    </div>
+    <label>خرچ کی مد:</label>
+    <select id="eCat"><option>بائیک / پٹرول</option><option>ملازم کی تنخواہ</option><option>بائیک مرمت</option><option>راستہ / ڈلیوری</option></select>
+    <label>تفصیل:</label><input type="text" id="eNote" placeholder="پٹرول یا تنخواہ">
+    <label>خرچ رقم:</label><input type="number" id="eAmt" placeholder="500">
+    <button type="button" class="btn o" onclick="addExp()">خرچ شامل کریں</button>
+    <div class="hist" id="eHist">کوئی خرچ نہیں</div>
+    <div class="row" style="margin-top:10px;">
+      <button type="button" class="btn d" style="margin-top:0;font-size:12.5px;" onclick="expBk()">📤 بیک اپ</button>
+      <button type="button" class="btn d" style="margin-top:0;font-size:12.5px;" onclick="bkInp.click()">📥 ریکوری لوڈ</button>
+      <input type="file" id="bkInp" accept=".json" class="hide" onchange="impBk(event)">
+    </div>
+  </div>
+
+  <div id="monPnl" class="pnl hide">
+    <h2>📅 1 مہینے کا کیلنڈر حساب</h2>
+    <label>مہینہ منتخب کریں (پچھلا یا موجودہ مہینہ):</label>
+    <input type="month" id="mPick" onchange="drawMonth()">
+    <div class="grid" style="margin-top:10px;">
+      <div class="box wide"><span>اس مہینے میں کتنا کمایا (خالص منافع)</span><strong id="mEarned">0 روپے</strong></div>
+      <div class="box save-box"><span>اس مہینے میں کتنا بچایا</span><strong id="mSaved">0 روپے</strong></div>
+      <div class="box burn-box"><span>اس مہینے میں کتنا اُڑایا (خرچ)</span><strong id="mBurned">0 روپے</strong></div>
+      <div class="box"><span>مہینے کی دودھ فروخت</span><strong id="mSales" style="color:#38bdf8;">0 روپے</strong></div>
+      <div class="box"><span>مہینے کی دودھ خرید</span><strong id="mBuy" style="color:#fbbf24;">0 روپے</strong></div>
+      <div class="box wide" style="background:rgba(2,132,199,0.2);border-color:#38bdf8;"><span>اس مہینے کی کل وصولی</span><strong id="mIn" style="color:#7dd3fc;">0 روپے</strong></div>
+    </div>
+    <div class="card" id="mSummaryNote" style="margin-top:10px;"></div>
+  </div>
+      <div id="custPnl" class="pnl hide">
+    <h2>👥 گاہکوں کا کھاتہ (کیلنڈر اور مہینے وار)</h2>
+    <button type="button" class="btn d" style="margin-top:0;color:#fde047;" onclick="tog('ncForm')">+ نیا گاہک</button>
+    <div id="ncForm" class="hide" style="background:rgba(0,0,0,0.3);padding:8px;border-radius:10px;margin-top:6px;">
+      <input type="text" id="ncName" placeholder="گاہک کا نام">
+      <input type="tel" id="ncPhone" placeholder="فون نمبر">
+      <input type="text" id="ncVil" placeholder="گاؤں / علاقہ">
+      <input type="number" id="ncPrev" placeholder="پچھلے مہینے کا بقایا">
+      <input type="number" id="ncRate" placeholder="فی لیٹر ریٹ">
+      <button type="button" class="btn g" onclick="addCust()">گاہک محفوظ کریں</button>
+    </div>
+    <label>گاہک منتخب کریں:</label>
+    <div id="cList" class="chips"></div>
+    <div id="cBox" class="hide" style="border-top:1px solid #fde04755;padding-top:8px;margin-top:8px;">
+      <button type="button" class="del" onclick="delCust()">حذف</button>
+      <h3 id="cTitle" style="margin:0 0 6px;color:#fde047;"></h3>
+      <div class="m-bar">
+        <label style="margin-top:0;color:#fde047;">📅 گاہک کا مہینہ منتخب کریں (پچھلا یا موجودہ):</label>
+        <input type="month" id="cMonthPick" onchange="draw()">
+      </div>
+      <div class="card" style="margin-top:8px;">
+        گاؤں: <b id="cVil">---</b> | فون: <b id="cPh">---</b> | ریٹ: <b id="cRt">0</b><br>
+        منتخب مہینہ: <b id="cMonLbl" style="color:#fde047;">---</b> | کل دن: <b id="cDaysCnt" style="color:#6ee7b7;">0 دن</b><br>
+        مہینے کا دودھ: <b id="cMk">0</b> لیٹر | مہینے کا بل: <b id="cBl">0</b><br>
+        پچھلا بقایا: <b id="cPrev">0</b> | مہینے کی وصولی: <b id="cPd" style="color:#4ade80;">0</b><br>
+        کل قابل ادائیگی بقایا: <b id="cDu" style="color:#f87171;">0 روپے</b>
+      </div>
+      <label>پچھلا بقایا بدلیں:</label><input type="number" id="edCPrev">
+      <button type="button" class="btn d" style="padding:7px;font-size:12.5px;" onclick="updCPrev()">پچھلا بقایا محفوظ کریں</button>
+      <label>گاہک کا فی لیٹر ریٹ اپ ڈیٹ کریں:</label><input type="number" id="edCRate" placeholder="نیا ریٹ">
+      <button type="button" class="btn b" style="padding:7px;font-size:12.5px;" onclick="updCRate()">ریٹ اپ ڈیٹ کریں</button>
+      <label>تاریخ منتخب کریں (کیلنڈر):</label><input type="date" id="cInDate">
+      <label>دودھ کی مقدار (لیٹر):</label><input type="number" step="0.25" id="cInMk">
+      <label>وصولی (روپے):</label><input type="number" id="cInCash">
+      <button type="button" class="btn g" onclick="addCEntry()">انٹری محفوظ کریں</button>
+      <button type="button" class="btn a" onclick="openBill('c')">📄 گاہک مہینہ بل / PDF</button>
+      <button type="button" class="btn g" onclick="sendWa('c')">📲 واٹس ایپ تفصیلی بل</button>
+      <div class="hist" id="cHist">کوئی ریکارڈ نہیں</div>
+    </div>
+  </div>
+
+  <div id="supPnl" class="pnl hide">
+    <h2>🥛 سپلائرز کھاتہ (کیلنڈر اور مہینے وار)</h2>
+    <button type="button" class="btn b" style="margin-top:0;" onclick="tog('nsForm')">+ نیا سپلائر</button>
+    <div id="nsForm" class="hide" style="background:rgba(0,0,0,0.3);padding:8px;border-radius:10px;margin-top:6px;">
+      <input type="text" id="nsName" placeholder="سپلائر کا نام">
+      <input type="tel" id="nsPhone" placeholder="فون نمبر">
+      <input type="text" id="nsVil" placeholder="گاؤں / علاقہ">
+      <input type="number" id="nsPrev" placeholder="پچھلا بقایا">
+      <input type="number" step="0.5" id="nsRate" placeholder="خرید ریٹ (یا خالی چھوڑیں)">
+      <button type="button" class="btn g" onclick="addSup()">سپلائر محفوظ کریں</button>
+    </div>
+    <label>سپلائر منتخب کریں (<span id="sCnt">0</span>):</label>
+    <div id="sList" class="chips"></div>
+    <div id="sBox" class="hide" style="border-top:1px solid #7dd3fc55;padding-top:8px;margin-top:8px;">
+      <button type="button" class="del" onclick="delSup()">حذف</button>
+      <h3 id="sTitle" style="margin:0 0 6px;color:#7dd3fc;"></h3>
+      <div class="m-bar">
+        <label style="margin-top:0;color:#7dd3fc;">📅 سپلائر کا مہینہ منتخب کریں (پچھلا یا موجودہ):</label>
+        <input type="month" id="sMonthPick" onchange="draw()">
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <div class="box" style="flex:1;background:#14532d;"><span>اس مہینے ادا کیے</span><strong id="sPaidB">0 روپے</strong></div>
+        <div class="box" style="flex:1;background:#7f1d1d;"><span>کل دینے ہیں</span><strong id="sDueB">0 روپے</strong></div>
+      </div>
+      <div class="card">
+        گاؤں: <b id="sVil">---</b> | فون: <b id="sPh">---</b> | ریٹ: <b id="sRt">0</b><br>
+        منتخب مہینہ: <b id="sMonLbl" style="color:#7dd3fc;">---</b> | کل دن: <b id="sDaysCnt" style="color:#6ee7b7;">0 دن</b><br>
+        مہینے کا دودھ: <b id="sMk">0</b> لیٹر | مہینے کا بل: <b id="sBl">0</b>
+      </div>
+      <label>نام یا ریٹ بدلیں / ہٹائیں:</label>
+      <div class="row" style="margin-bottom:4px;">
+        <input type="text" id="edSName" placeholder="نام">
+        <input type="number" step="0.5" id="edSRate" placeholder="ریٹ (یا 0)">
+      </div>
+      <div class="row" style="margin-bottom:4px;">
+        <button type="button" class="btn d" style="margin-top:0;padding:7px;font-size:12.5px;" onclick="saveSInfo()">محفوظ کریں</button>
+        <button type="button" class="btn r" style="margin-top:0;padding:7px;font-size:12.5px;" onclick="clrSRate()">ریٹ ہٹائیں</button>
+      </div>
+      <label>تاریخ منتخب کریں (کیلنڈر):</label><input type="date" id="sInDate">
+      <label>لیا گیا دودھ (لیٹر):</label><input type="number" step="0.25" id="sInMk">
+      <label>سپلائر کو دیے پیسے:</label><input type="number" id="sInCash">
+      <button type="button" class="btn b" onclick="addSEntry()">سپلائر انٹری محفوظ کریں</button>
+      <button type="button" class="btn a" onclick="openBill('s')">📄 سپلائر مہینہ بل / PDF</button>
+      <button type="button" class="btn g" onclick="sendWa('s')">📲 واٹس ایپ سپلائر بل</button>
+      <div class="hist" id="sHist">کوئی ریکارڈ نہیں</div>
+    </div>
+  </div>
+    <div id="profPnl" class="pnl prof-page hide">
+    <h2>👤 پروفائل اور ڈیری فارم سیٹنگز</h2>
+    <div class="prof-hero">
+      <h3 id="pfFarmView">الخير ڈیری ملک</h3>
+      <p id="pfSubView">سید عمر نقوی | 03027819909 | کبیروالا، پاکستان</p>
+      <p id="pfMailView" style="color:#fde047;">جی میل: درج نہیں</p>
+    </div>
+    <label>ڈیری فارم کا نام:</label>
+    <input type="text" id="pFarm" placeholder="الخير ڈیری ملک">
+    <label>آپ کا نام (مالک):</label>
+    <input type="text" id="pOwn" placeholder="سید عمر نقوی">
+    <label>فون نمبر:</label>
+    <input type="tel" id="pPhn" placeholder="03027819909">
+    <label>ایڈریس / مقام:</label>
+    <input type="text" id="pLoc" placeholder="کبیروالا، پاکستان">
+    <label>جی میل اکاؤنٹ (Gmail):</label>
+    <input type="email" id="pMail" placeholder="example@gmail.com">
+    <button type="button" class="btn g" onclick="saveProf()">پروفائل محفوظ کریں</button>
+  </div>
+
+  <div id="billMdl" class="mdl hide">
+    <div class="paper">
+      <div class="wm">الخير ڈیری ملک</div>
+      <div class="no-pr">
+        <button type="button" onclick="window.print()" style="flex:1;padding:9px;background:#0b5345;color:#fff;border:none;border-radius:6px;font-weight:bold;">📥 PDF / پرنٹ محفوظ کریں</button>
+        <button type="button" onclick="sendWa(bMode)" style="flex:1;padding:9px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:bold;">📲 واٹس ایپ بل</button>
+        <button type="button" onclick="billMdl.classList.add('hide')" style="padding:9px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;">✕</button>
+      </div>
+      <div class="p-hdr">
+        <div>
+          <h3 id="bBrandHeading">الخير ڈیری ملک (Alkhair Dairy Milk)</h3>
+          <p id="bOwnerLine">مالک: سید عمر نقوی | فون نمبر: 03027819909 | مقام: کبیروالا، پاکستان</p>
+        </div>
+        <div class="p-hdr-l" id="bMetaRight"></div>
+      </div>
+      <div class="p-meta" id="bPartyMeta"></div>
+      <div class="p-sec" id="bTblSecTitle">دودھ اور وصولی کا ریکارڈ</div>
+      <table class="p-tbl">
+        <thead>
+          <tr>
+            <th>تاریخ</th>
+            <th>تفصیل</th>
+            <th>وزن (لیٹر)</th>
+            <th>ریٹ (روپے)</th>
+            <th>کل رقم</th>
+            <th id="bPayHead">وصولی</th>
+          </tr>
+        </thead>
+        <tbody id="bRows"></tbody>
+      </table>
+      <div class="p-sec">خلاصہ بل و پچھلے مہینے کی بقایا رقم</div>
+      <table class="s-tbl">
+        <tr><td class="lbl">پچھلے مہینے کی بقایا رقم:</td><td class="val" id="sPrevVal">0 روپے</td></tr>
+        <tr><td class="lbl">کل دنوں کا حساب:</td><td class="val" id="sDaysVal">0 دن</td></tr>
+        <tr><td class="lbl">کل دودھ کا وزن:</td><td class="val" id="sMilkVal">0 لیٹر</td></tr>
+        <tr><td class="lbl" id="sCurBillLbl">اس مہینے کا دودھ بل:</td><td class="val" id="sCurBillVal">0 روپے</td></tr>
+        <tr><td class="lbl" id="sPaidLbl">وصول شدہ رقم:</td><td class="val" id="sPaidVal">0 روپے</td></tr>
+        <tr class="due-r"><td class="lbl">کل قابل ادائیگی بقایا (پچھلا بقایا + موجودہ بقایا):</td><td class="val" id="sDueVal">0 روپے</td></tr>
+      </table>
+      <div class="p-foot">
+        <div id="bFootBrand"><b>الخير ڈیری ملک — خالص، تازہ اور قدرتی دودھ کی پہچان!</b></div>
+        <div>ہمارے ہاں روزانہ تازہ، ملاوٹ سے پاک اور غذائیت سے بھرپور خالص دودھ بروقت آپ کی دہلیز پر فراہم کیا جاتا ہے۔ آپ کے اعتماد کا بے حد شکریہ!</div>
+      </div>
+    </div>
+  </div>
+      <script>
+    const mem = {};
+    let bMode = 'c';
+    const UR_MONS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+    function msg(t, bad) {
+      stMsg.textContent = t;
+      stMsg.style.borderColor = bad ? '#f87171' : '#34d399';
+      stMsg.style.color = bad ? '#fecaca' : '#a7f3d0';
+    }
+    function rd(k) { try { if (window.localStorage) { const r = localStorage.getItem(k); if (r) return JSON.parse(r); } } catch(e){} return mem[k] || null; }
+    function wr(k, v) { mem[k] = v; try { if (window.localStorage) { localStorage.setItem(k, JSON.stringify(v)); return true; } } catch(e){} return false; }
+    function td() { return new Date().toISOString().split('T')[0]; }
+    function curYm() { return td().slice(0, 7); }
+    function tm() { const d = new Date(); return d.toLocaleDateString('ur-PK') + ' | بوقت: ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
+
+    function ymLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym || '';
+      const [y, m] = ym.split('-');
+      const idx = Math.max(0, Math.min(11, Number(m) - 1));
+      const totalDays = new Date(Number(y), Number(m), 0).getDate();
+      return `${UR_MONS[idx]} ${y} (${totalDays} دن کا مہینہ)`;
+    }
+
+    function monthStats(list, ym) {
+      const rows = (list || []).filter(h => String(h.d || '').startsWith(ym));
+      const uniqueDays = new Set(rows.filter(h => (Number(h.q) || 0) > 0).map(h => h.d)).size;
+      const mk = rows.reduce((s, h) => s + (Number(h.q) || 0), 0);
+      const bl = rows.reduce((s, h) => s + (Number(h.c) || 0), 0);
+      const pd = rows.reduce((s, h) => s + (Number(h.p) || 0), 0);
+      return { rows, days: uniqueDays, mk, bl, pd };
+    }
+
+    function loadInitialDb() {
+      const keys = ['alkhairCalV1', 'alkhairFinalV1', 'alkhairCleanV3'];
+      const found = keys.map(k => rd(k)).filter(Boolean);
+      const base = found[0] || {
+        prof: { farm: 'الخير ڈیری ملک', owner: 'سید عمر نقوی', phone: '03027819909', address: 'کبیروالا، پاکستان', gmail: '' },
+        sups: [], custs: [], exps: []
+      };
+      if (!base.prof || !base.prof.farm) {
+        base.prof = { farm: 'الخير ڈیری ملک', owner: 'سید عمر نقوی', phone: '03027819909', address: 'کبیروالا، پاکستان', gmail: '' };
+      }
+      base.sups = Array.isArray(base.sups) ? base.sups : [];
+      base.custs = Array.isArray(base.custs) ? base.custs : [];
+      base.exps = Array.isArray(base.exps) ? base.exps : [];
+      return base;
+    }
+
+    let db = loadInitialDb();
+    let curC = db.custs?.[0]?.id || null;
+    let curS = db.sups?.[0]?.id || null;
+
+    if (!mPick.value) mPick.value = curYm();
+    if (!cMonthPick.value) cMonthPick.value = curYm();
+    if (!sMonthPick.value) sMonthPick.value = curYm();
+    if (!cInDate.value) cInDate.value = td();
+    if (!sInDate.value) sInDate.value = td();
+
+    function save(m) { const ok = wr('alkhairCalV1', db); draw(); msg((m || 'محفوظ') + (ok ? ' (آف لائن محفوظ)' : ' (عارضی محفوظ)'), false); }
+    function tog(id) { document.getElementById(id).classList.toggle('hide'); }
+    function goSec(id, btn) {
+      ['totPnl', 'monPnl', 'custPnl', 'supPnl', 'profPnl'].forEach(x => document.getElementById(x).classList.add('hide'));
+      document.getElementById(id).classList.remove('hide');
+      document.querySelectorAll('.top-tab, .m-btn, .side-prof').forEach(b => b.classList.remove('ring'));
+      if (btn) btn.classList.add('ring');
+      if (id === 'profPnl') fillProfInputs();
+      if (id === 'monPnl') drawMonth();
+    }
+    function fillProfInputs() {
+      pFarm.value = db.prof.farm || 'الخير ڈیری ملک';
+      pOwn.value = db.prof.owner || '';
+      pPhn.value = db.prof.phone || '';
+      pLoc.value = db.prof.address || '';
+      pMail.value = db.prof.gmail || '';
+    }
+    function saveProf() {
+      db.prof.farm = pFarm.value.trim() || 'الخير ڈیری ملک';
+      db.prof.owner = pOwn.value.trim() || 'سید عمر نقوی';
+      db.prof.phone = pPhn.value.trim() || '03027819909';
+      db.prof.address = pLoc.value.trim() || 'کبیروالا، پاکستان';
+      db.prof.gmail = pMail.value.trim();
+      save('پروفائل محفوظ ہو گیا');
+    }
+
+    function addSup() {
+      const n = nsName.value.trim(); if (!n) { msg('نام لکھیں', true); return; }
+      const s = { id: Date.now() + Math.random(), name: n, phone: nsPhone.value.trim(), vil: nsVil.value.trim(), prev: Number(nsPrev.value) || 0, rate: Number(nsRate.value) || 0, mk: 0, bl: 0, pd: 0, hist: [] };
+      db.sups.push(s); curS = s.id;
+      ['nsName', 'nsPhone', 'nsVil', 'nsPrev', 'nsRate'].forEach(i => document.getElementById(i).value = '');
+      nsForm.classList.add('hide'); save('سپلائر شامل');
+    }
+    function pickS(id) { curS = id; draw(); }
+    function sBill(s) { return (Number(s.prev) || 0) + (Number(s.bl) || 0); }
+    function saveSInfo() {
+      const s = db.sups.find(x => x.id === curS); if (!s) return;
+      if (edSName.value.trim()) s.name = edSName.value.trim();
+      s.rate = edSRate.value.trim() === '' ? 0 : (Number(edSRate.value) || 0);
+      save('سپلائر اپ ڈیٹ');
+    }
+    function clrSRate() { const s = db.sups.find(x => x.id === curS); if (!s) return; s.rate = 0; edSRate.value = ''; save('ریٹ 0 کر دیا'); }
+    function addSEntry() {
+      const s = db.sups.find(x => x.id === curS); if (!s) return;
+      const q = Number(sInMk.value) || 0, p = Number(sInCash.value) || 0;
+      if (!q && !p) { msg('دودھ یا رقم لکھیں', true); return; }
+      const r = Number(s.rate) || 0, c = q * r, d = sInDate.value || td();
+      s.mk += q; s.bl += c; s.pd += p;
+      s.hist.unshift({ d, q, r, c, p, t: `${d}: ${q}L × ${r} (${c}) | ادا: ${p}` });
+      sMonthPick.value = d.slice(0, 7);
+      sInMk.value = ''; sInCash.value = ''; save('سپلائر انٹری محفوظ');
+    }
+    function delSup() { if (!curS) return; db.sups = db.sups.filter(x => x.id !== curS); curS = db.sups[0]?.id || null; save('سپلائر حذف'); }
+
+    function addCust() {
+      const n = ncName.value.trim(), r = Number(ncRate.value);
+      if (!n || !r) { msg('نام اور ریٹ لکھیں', true); return; }
+      const c = { id: Date.now() + Math.random(), name: n, phone: ncPhone.value.trim(), vil: ncVil.value.trim(), prev: Number(ncPrev.value) || 0, rate: r, mk: 0, bl: 0, pd: 0, hist: [] };
+      db.custs.push(c); curC = c.id;
+      ['ncName', 'ncPhone', 'ncVil', 'ncPrev', 'ncRate'].forEach(i => document.getElementById(i).value = '');
+      ncForm.classList.add('hide'); save('گاہک شامل');
+    }
+    function pickC(id) { curC = id; draw(); }
+    function cBill(c) { return (Number(c.prev) || 0) + (Number(c.bl) || 0); }
+    function updCPrev() { const c = db.custs.find(x => x.id === curC); if (!c) return; c.prev = Number(edCPrev.value) || 0; save('پچھلا بقایا محفوظ'); }
+    function updCRate() {
+      const c = db.custs.find(x => x.id === curC); if (!c) return;
+      const nr = Number(edCRate.value);
+      if (!nr || nr <= 0) { msg('درست ریٹ لکھیں', true); return; }
+      c.rate = nr; save('گاہک کا ریٹ اپ ڈیٹ ہو گیا');
+    }
+    function addCEntry() {
+      const c = db.custs.find(x => x.id === curC); if (!c) return;
+      const q = Number(cInMk.value) || 0, p = Number(cInCash.value) || 0;
+      if (!q && !p) { msg('دودھ یا وصولی لکھیں', true); return; }
+      const b = q * c.rate, d = cInDate.value || td();
+      c.mk += q; c.bl += b; c.pd += p;
+      c.hist.unshift({ d, q, r: c.rate, c: b, p, t: `${d}: ${q}L (${b}) | وصول: ${p}` });
+      cMonthPick.value = d.slice(0, 7);
+      cInMk.value = ''; cInCash.value = ''; save('انٹری محفوظ');
+    }
+    function delCust() { if (!curC) return; db.custs = db.custs.filter(x => x.id !== curC); curC = db.custs[0]?.id || null; save('گاہک حذف'); }
+
+    function addExp() {
+      const a = Number(eAmt.value) || 0; if (!a) { msg('رقم لکھیں', true); return; }
+      const d = td(), n = eNote.value.trim() || eCat.value;
+      db.exps.unshift({ d, a, t: `${d}: [${eCat.value}] ${n} — ${a}` });
+      eNote.value = ''; eAmt.value = ''; save('خرچ شامل');
+    }
+            function drawMonth() {
+      const ym = mPick.value || curYm();
+      let sales = 0, mInV = 0, buy = 0;
+      db.custs.forEach(c => {
+        c.hist.forEach(h => {
+          if (String(h.d || '').startsWith(ym)) {
+            sales += Number(h.c) || 0;
+            mInV += Number(h.p) || 0;
+          }
+        });
+      });
+      db.sups.forEach(s => {
+        s.hist.forEach(h => {
+          if (String(h.d || '').startsWith(ym)) {
+            buy += Number(h.c) || 0;
+          }
+        });
+      });
+      const burn = db.exps.filter(e => String(e.d || '').startsWith(ym)).reduce((s, e) => s + (Number(e.a) || 0), 0);
+      const earned = sales - buy - burn;
+      const saved = mInV - burn;
+
+      mEarned.textContent = earned + ' روپے';
+      mSaved.textContent = saved + ' روپے';
+      mBurned.textContent = burn + ' روپے';
+      mSales.textContent = sales + ' روپے';
+      mBuy.textContent = buy + ' روپے';
+      mIn.textContent = mInV + ' روپے';
+      mSummaryNote.innerHTML = `<b>${ymLabel(ym)} کا خلاصہ:</b><br>• اس مہینے کمایا (فروخت − خرید − خرچ): <b>${earned} روپے</b><br>• اس مہینے بچایا (وصولی − خرچ): <b>${saved} روپے</b><br>• اس مہینے اُڑایا (کل خرچ): <b>${burn} روپے</b>`;
+    }
+
+    function rowsHtml(list, rtDef) {
+      if (!list || !list.length) return `<tr><td colspan="6">اس مہینے کوئی انٹری درج نہیں</td></tr>`;
+      return list.slice().sort((a, b) => String(a.d).localeCompare(String(b.d))).map(x => `<tr><td>${x.d}</td><td>خالص تازہ دودھ</td><td>${Number(x.q).toFixed(1)} لیٹر</td><td>${x.r ?? rtDef}</td><td>${x.c} روپے</td><td>${x.p} روپے</td></tr>`).join('');
+    }
+
+    function openBill(m) {
+      bMode = m;
+      const p = db.prof;
+      bBrandHeading.textContent = p.farm || 'الخير ڈیری ملک';
+      bOwnerLine.textContent = `مالک: ${p.owner} | فون نمبر: ${p.phone} | مقام: ${p.address}`;
+      bFootBrand.innerHTML = `<b>${p.farm || 'الخير ڈیری ملک'} — خالص، تازہ اور قدرتی دودھ کی پہچان!</b>`;
+      if (m === 's') {
+        const s = db.sups.find(x => x.id === curS); if (!s) return;
+        const ym = sMonthPick.value || curYm();
+        const st = monthStats(s.hist, ym);
+        const due = sBill(s) - s.pd;
+        bMetaRight.innerHTML = `<div>تاریخ: ${tm()}</div><div>مہینہ: ${ymLabel(ym)}</div><div>بل نمبر: #AK-${String(Math.floor(s.id)).slice(-4)}</div>`;
+        bPartyMeta.innerHTML = `<div>سپلائر کا نام: <b>${s.name}</b></div><div>سپلائر فون: <b>${s.phone || '---'}</b></div><div>گاؤں / علاقہ: <b>${s.vil || '---'}</b></div><div>دودھ کا ریٹ: <b>${s.rate} روپے فی لیٹر</b></div>`;
+        bTblSecTitle.textContent = `دودھ خرید اور ادائیگی کا ریکارڈ — ${ymLabel(ym)}`;
+        bPayHead.textContent = 'ادائیگی';
+        bRows.innerHTML = rowsHtml(st.rows, s.rate);
+        sPrevVal.textContent = s.prev + ' روپے'; sDaysVal.textContent = st.days + ' دن';
+        sMilkVal.textContent = Number(st.mk).toFixed(1) + ' لیٹر';
+        sCurBillLbl.textContent = 'اس مہینے کا دودھ بل:'; sCurBillVal.textContent = st.bl + ' روپے';
+        sPaidLbl.textContent = 'اس مہینے ادا شدہ رقم:'; sPaidVal.textContent = st.pd + ' روپے';
+        sDueVal.textContent = due + ' روپے';
+      } else {
+        const c = db.custs.find(x => x.id === curC); if (!c) return;
+        const ym = cMonthPick.value || curYm();
+        const st = monthStats(c.hist, ym);
+        const due = cBill(c) - c.pd;
+        bMetaRight.innerHTML = `<div>تاریخ: ${tm()}</div><div>مہینہ: ${ymLabel(ym)}</div><div>بل نمبر: #AK-${String(Math.floor(c.id)).slice(-4)}</div>`;
+        bPartyMeta.innerHTML = `<div>گاہک کا نام: <b>${c.name}</b></div><div>گاہک فون: <b>${c.phone || '---'}</b></div><div>گاؤں / علاقہ: <b>${c.vil || '---'}</b></div><div>دودھ کا ریٹ: <b>${c.rate} روپے فی لیٹر</b></div>`;
+        bTblSecTitle.textContent = `دودھ اور وصولی کا ریکارڈ — ${ymLabel(ym)}`;
+        bPayHead.textContent = 'وصولی';
+        bRows.innerHTML = rowsHtml(st.rows, c.rate);
+        sPrevVal.textContent = c.prev + ' روپے'; sDaysVal.textContent = st.days + ' دن';
+        sMilkVal.textContent = Number(st.mk).toFixed(1) + ' لیٹر';
+        sCurBillLbl.textContent = 'اس مہینے کا دودھ بل:'; sCurBillVal.textContent = st.bl + ' روپے';
+        sPaidLbl.textContent = 'اس مہینے وصول شدہ رقم:'; sPaidVal.textContent = st.pd + ' روپے';
+        sDueVal.textContent = due + ' روپے';
+      }
+      billMdl.classList.remove('hide');
+    }
+
+    function sendWa(m) {
+      const farmName = db.prof.farm || 'الخير ڈیری ملک';
+      let txt = '', ph = '';
+      if (m === 's') {
+        const s = db.sups.find(x => x.id === curS); if (!s) return;
+        const ym = sMonthPick.value || curYm();
+        const st = monthStats(s.hist, ym);
+        const due = sBill(s) - s.pd;
+        const lines = st.rows.slice().reverse().map(x => `• ${x.d}: ${x.q}L × ${x.r} = ${x.c} | ادا: ${x.p}`).join('\n') || 'کوئی انٹری نہیں';
+        txt = `*${farmName} — سپلائر بل (${ymLabel(ym)})*\nتاریخ: ${tm()}\nسپلائر: ${s.name} (${s.vil || '---'})\nکل دن: ${st.days} دن | ریٹ: ${s.rate} روپے\n${lines}\nپچھلا بقایا: ${s.prev} روپے\nمہینے کا دودھ: ${st.mk} لیٹر | بل: ${st.bl} روپے\nمہینے کی ادائیگی: ${st.pd} روپے\n*کل قابل ادائیگی بقایا: ${due} روپے*`;
+        ph = s.phone;
+      } else {
+        const c = db.custs.find(x => x.id === curC); if (!c) return;
+        const ym = cMonthPick.value || curYm();
+        const st = monthStats(c.hist, ym);
+        const due = cBill(c) - c.pd;
+        const lines = st.rows.slice().reverse().map(x => `• ${x.d}: ${x.q}L × ${x.r} = ${x.c} | وصول: ${x.p}`).join('\n') || 'کوئی انٹری نہیں';
+        txt = `*${farmName} — گاہک بل (${ymLabel(ym)})*\nتاریخ: ${tm()}\nگاہک: ${c.name} (${c.vil || '---'})\nکل دن: ${st.days} دن | ریٹ: ${c.rate} روپے\n${lines}\nپچھلا بقایا: ${c.prev} روپے\nمہینے کا دودھ: ${st.mk} لیٹر | بل: ${st.bl} روپے\nمہینے کی وصولی: ${st.pd} روپے\n*کل قابل ادائیگی بقایا: ${due} روپے*`;
+        ph = c.phone;
+      }
+      const n = (ph || '').replace(/[^0-9]/g, '').replace(/^0/, '92');
+      window.open(n ? `https://wa.me/${n}?text=${encodeURIComponent(txt)}` : `https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function expBk() {
+      const b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = `alkhair-backup-${td()}.json`; a.click(); URL.revokeObjectURL(u); msg('بیک اپ فائل ڈاؤن لوڈ ہو گئی');
+    }
+    function impBk(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          db = JSON.parse(e.target.result);
+          if (!db.prof || !db.prof.farm) db.prof = { farm: 'الخير ڈیری ملک', owner: 'سید عمر نقوی', phone: '03027819909', address: 'کبیروالا، پاکستان', gmail: '' };
+          curC = db.custs?.[0]?.id || null; curS = db.sups?.[0]?.id || null;
+          save('پچھلا سارا ڈیٹا ریکور ہو گیا');
+        } catch(err){ msg('غلط بیک اپ فائل', true); }
+      };
+      r.readAsText(f);
+    }
+
+    function draw() {
+      const d = td();
+      const farmName = db.prof.farm || 'الخير ڈیری ملک';
+      document.title = farmName;
+      hdrTitle.textContent = farmName;
+      hdrMeta.textContent = `${db.prof.owner} | ${db.prof.phone} | ${db.prof.address}`;
+      pfFarmView.textContent = farmName;
+      pfSubView.textContent = `${db.prof.owner} | ${db.prof.phone} | ${db.prof.address}`;
+      pfMailView.textContent = `جی میل: ${db.prof.gmail || 'درج نہیں'}`;
+
+      sList.innerHTML = ''; sCnt.textContent = db.sups.length;
+      let sDue = 0, dSCost = 0;
+      db.sups.forEach(s => {
+        const du = sBill(s) - s.pd; sDue += du;
+        s.hist.forEach(h => { if (h.d === d) dSCost += h.c; });
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (s.id === curS ? ' on-s' : '');
+        b.innerHTML = `${s.name}<br><small style="color:#fde047;">ریٹ:${s.rate} | بقایا:${du}</small>`;
+        b.onclick = () => pickS(s.id); sList.appendChild(b);
+      });
+      const as = db.sups.find(x => x.id === curS);
+      if (as) {
+        sBox.classList.remove('hide');
+        const ymS = sMonthPick.value || curYm();
+        const stS = monthStats(as.hist, ymS);
+        const du = sBill(as) - as.pd;
+        sTitle.textContent = 'سپلائر: ' + as.name; sVil.textContent = as.vil || '---'; sPh.textContent = as.phone || '---';
+        sRt.textContent = as.rate; sMonLbl.textContent = ymLabel(ymS); sDaysCnt.textContent = stS.days + ' دن';
+        sMk.textContent = stS.mk; sBl.textContent = stS.bl;
+        sPaidB.textContent = stS.pd + ' روپے'; sDueB.textContent = du + ' روپے';
+        edSName.value = as.name; edSRate.value = as.rate || '';
+        sHist.innerHTML = stS.rows.map(h => `<div>• ${h.t}</div>`).join('') || 'اس مہینے کوئی ریکارڈ نہیں';
+      } else sBox.classList.add('hide');
+
+      cList.innerHTML = '';
+      let aIn = 0, tInV = 0, cDue = 0, dSl = 0;
+      db.custs.forEach(c => {
+        const du = cBill(c) - c.pd; aIn += c.pd; cDue += du;
+        c.hist.forEach(h => { if (h.d === d) { dSl += h.c; tInV += h.p; } });
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (c.id === curC ? ' on-c' : '');
+        b.innerHTML = `${c.name}<br><small style="color:#fde047;">${c.vil || 'گاؤں'} | بقایا:${du}</small>`;
+        b.onclick = () => pickC(c.id); cList.appendChild(b);
+      });
+      const aEx = db.exps.reduce((s, e) => s + e.a, 0);
+      const dEx = db.exps.filter(e => e.d === d).reduce((s, e) => s + e.a, 0);
+      tProf.textContent = (dSl - dSCost - dEx) + ' روپے';
+      tIn.textContent = tInV + ' روپے'; allIn.textContent = aIn + ' روپے';
+      allExp.textContent = aEx + ' روپے'; cDueAll.textContent = cDue + ' روپے'; sDueAll.textContent = sDue + ' روپے';
+      eHist.innerHTML = db.exps.map(e => `<div>• ${e.t}</div>`).join('') || 'کوئی خرچ نہیں';
+
+      const ac = db.custs.find(x => x.id === curC);
+      if (ac) {
+        cBox.classList.remove('hide');
+        const ymC = cMonthPick.value || curYm();
+        const stC = monthStats(ac.hist, ymC);
+        cTitle.textContent = 'گاہک: ' + ac.name; cVil.textContent = ac.vil || '---'; cPh.textContent = ac.phone || '---';
+        cPrev.textContent = ac.prev; edCPrev.value = ac.prev; cRt.textContent = ac.rate; edCRate.value = ac.rate;
+        cMonLbl.textContent = ymLabel(ymC); cDaysCnt.textContent = stC.days + ' دن';
+        cMk.textContent = stC.mk; cBl.textContent = stC.bl; cPd.textContent = stC.pd; cDu.textContent = (cBill(ac) - ac.pd) + ' روپے';
+        cHist.innerHTML = stC.rows.map(h => `<div>• ${h.t}</div>`).join('') || 'اس مہینے کوئی ریکارڈ نہیں';
+      } else cBox.classList.add('hide');
+
+      drawMonth();
+    }
+    draw();
+  </script>
+</body>
+</html>
 
